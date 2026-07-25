@@ -1,11 +1,11 @@
-import { useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Search, Loader2, Download, Plus, Check, Trophy } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { Check, Download, Loader2, Plus, Search, Trophy } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 // Basic standard HTML select wrapped for tailwind styling (simplified shadcn select)
 function Select({ label, name, options, required }: any) {
@@ -74,14 +74,13 @@ export default function Predictor() {
     const data = Object.fromEntries(formData.entries());
 
     try {
-      // If running on Vite dev server (5173), point to backend 5000. Otherwise, use current origin (for production/tunnels)
       const isDev = window.location.port === '5173';
-      const apiUrl = isDev ? 'http://localhost:5000' : window.location.origin;
-      const response = await axios.post(`${apiUrl}/api/predict`, data);
+      const apiUrl = import.meta.env.VITE_API_URL || (isDev ? 'http://localhost:5000' : window.location.origin);
+      const path = import.meta.env.VITE_API_URL ? `${apiUrl}/predict` : `${apiUrl}/api/predict`;
+      const response = await axios.post(path, data);
       setResults(response.data.data);
     } catch (error) {
       console.error("Prediction failed:", error);
-      // Fallback for demonstration if backend is not running
       setResults([]);
     } finally {
       setLoading(false);

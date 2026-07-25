@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
 import { Navbar } from '@/components/Navbar';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2 } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 import axios from 'axios';
+import { Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function TopColleges() {
   const [loading, setLoading] = useState(true);
@@ -14,7 +14,7 @@ export default function TopColleges() {
     const fetchTopColleges = async () => {
       try {
         const isDev = window.location.port === '5173';
-        const apiUrl = isDev ? 'http://localhost:5000' : window.location.origin;
+        const apiUrl = import.meta.env.VITE_API_URL || (isDev ? 'http://localhost:5000' : window.location.origin);
         const response = await axios.get(`${apiUrl}/api/top-colleges`);
         setTopTS(response.data.data.ts);
         setTopAP(response.data.data.ap);
